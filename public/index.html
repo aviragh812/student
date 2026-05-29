@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User CRUD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">MongoDB Express CRUD</p>
+        <h1>User Manager</h1>
+      </div>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+
+    <section class="layout">
+      <form id="createForm" class="panel">
+        <h2>Create User</h2>
+        <label>
+          Custom ID
+          <input id="createId" type="text" placeholder="9" required>
+        </label>
+        <label>
+          Name
+          <input id="createName" type="text" placeholder="New User" required>
+        </label>
+        <label>
+          Total Percentage
+          <input id="createPercentage" type="number" min="0" max="100" step="0.01" placeholder="85" required>
+        </label>
+        <button type="submit">Create</button>
+      </form>
+
+      <form id="findForm" class="panel">
+        <h2>Find User</h2>
+        <label>
+          User ID
+          <input id="findId" type="text" placeholder="1" required>
+        </label>
+        <button type="submit">Find</button>
+        <pre id="singleUser" class="result"></pre>
+      </form>
+
+      <form id="updateForm" class="panel">
+        <h2>Update User</h2>
+        <label>
+          Current ID
+          <input id="updateCurrentId" type="text" placeholder="1" required>
+        </label>
+        <label>
+          New ID
+          <input id="updateNewId" type="text" placeholder="1">
+        </label>
+        <label>
+          Name
+          <input id="updateName" type="text" placeholder="Updated Name" required>
+        </label>
+        <label>
+          Total Percentage
+          <input id="updatePercentage" type="number" min="0" max="100" step="0.01" placeholder="90" required>
+        </label>
+        <button type="submit">Update</button>
+      </form>
+
+      <form id="deleteForm" class="panel danger">
+        <h2>Delete User</h2>
+        <label>
+          User ID
+          <input id="deleteId" type="text" placeholder="9" required>
+        </label>
+        <button type="submit">Delete</button>
+      </form>
+    </section>
+
+    <section class="tableSection">
+      <div class="tableHeader">
+        <h2>All Users</h2>
+        <span id="count">0 users</span>
+      </div>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Total Percentage</th>
+              <th>Mongo ID</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
